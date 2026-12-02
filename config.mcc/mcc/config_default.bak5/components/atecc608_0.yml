@@ -1,0 +1,65 @@
+configVersion: 1.0.0
+componentName: atecc608_0
+coreVersion: 5.9.2
+device: PIC32CM5164JH01048
+library: []
+dependency:
+- dependencyPackage: class com.microchip.mcc.harmony.HarmonyModule
+  name: atecc608_0
+  type: module
+  version: ''
+- dependencyPackage: ''
+  name: cryptoauthlib
+  type: package
+  version: v3.9.0
+customDataClassName: com.microchip.utils_mh3.utils.persistence.CustomModuleData
+data:
+  attachments: {}
+  elementPosition: {}
+  symbols:
+    HAL_INTERFACE:
+      attributes:
+        id: HAL_INTERFACE
+        label: PLIB Used
+      type: String
+    I2C_ADDR:
+      attributes:
+        id: I2C_ADDR
+        label: I2C Address
+      type: Hex
+    INTERFACE:
+      attributes:
+        id: INTERFACE
+        label: Interface Type
+      type: KeyValueSet
+    NAME:
+      attributes:
+        id: NAME
+        label: NAME
+      type: String
+    PART_TYPE:
+      attributes:
+        id: PART_TYPE
+        label: Select Part Type
+      type: KeyValueSet
+    RECEIVE_RETRY:
+      attributes:
+        id: RECEIVE_RETRY
+        label: Receive Retry
+      type: Integer
+    SPI_CS_PIN:
+      attributes:
+        id: SPI_CS_PIN
+        label: Chip Select Pin
+      type: KeyValueSet
+    SWIBB_CRYPTO_PIN:
+      attributes:
+        id: SWIBB_CRYPTO_PIN
+        label: SWIBB Crypto Pin
+      type: KeyValueSet
+    WAKEUP_DELAY:
+      attributes:
+        id: WAKEUP_DELAY
+        label: Wakeup Delay (us)
+      type: Integer
+  userData: {}

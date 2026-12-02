@@ -1,6 +1,6 @@
 configVersion: 1.0.0
 componentName: rtc
-coreVersion: 5.9.1
+coreVersion: 5.9.2
 device: PIC32CM5164JH01048
 library: []
 dependency:
@@ -11,10 +11,32 @@ dependency:
 - dependencyPackage: ''
   name: csp
   type: package
-  version: v3.26.0
+  version: v3.26.2
 customDataClassName: com.microchip.utils_mh3.utils.persistence.CustomModuleData
 data:
-  attachments: {}
+  attachments:
+    children:
+    - children:
+      - attributes:
+          id: RTC_TMR
+        children:
+        - children:
+          - attributes:
+              id: targetComponentID
+            children:
+            - type: Value
+              value: sys_time
+            type: String
+          - attributes:
+              id: targetAttachmentID
+            children:
+            - type: Value
+              value: sys_time_TMR_dependency
+            type: String
+          type: Attributes
+        type: DirectCapability
+      type: Attachments
+    type: rtc
   elementPosition: {}
   symbols:
     RTC_CLOCKSYNC_ENABLE:
@@ -156,6 +178,13 @@ data:
       attributes:
         id: RTC_MODE0_INTENSET_CMP0_ENABLE
         label: Compare 0 Interrupt Enable
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: 'true'
+          type: Dynamic
+        type: Values
       type: Boolean
     RTC_MODE0_INTENSET_OVF_ENABLE:
       attributes:
@@ -214,6 +243,10 @@ data:
       children:
       - children:
         - attributes:
+            id: rtc
+            value: 'true'
+          type: Dynamic
+        - attributes:
             value: 'true'
           type: User
         type: Values
@@ -232,6 +265,13 @@ data:
       attributes:
         id: RTC_MODE0_TIMER_COMPARE
         label: Compare Value
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: '1'
+          type: Dynamic
+        type: Values
       type: Hex
     RTC_MODE1_0:
       attributes:
@@ -292,6 +332,13 @@ data:
       attributes:
         id: RTC_MODE1_COMPARE0_MATCH_VALUE
         label: Compare 0 Value
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: '0'
+          type: Dynamic
+        type: Values
       type: Hex
     RTC_MODE1_COMPARE1_MATCH_VALUE:
       attributes:
@@ -367,6 +414,13 @@ data:
       attributes:
         id: RTC_MODE1_INTENSET_CMP0_ENABLE
         label: Compare 0 Interrupt Enable
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: 'false'
+          type: Dynamic
+        type: Values
       type: Boolean
     RTC_MODE1_INTENSET_CMP1_ENABLE:
       attributes:
@@ -377,6 +431,13 @@ data:
       attributes:
         id: RTC_MODE1_INTENSET_OVF_ENABLE
         label: Overflow Interrupt Enable
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: 'false'
+          type: Dynamic
+        type: Values
       type: Boolean
     RTC_MODE1_INTENSET_PER0_ENABLE:
       attributes:
@@ -437,6 +498,13 @@ data:
       attributes:
         id: RTC_MODE1_TIMER_COUNTER_PERIOD
         label: 16-bit Timer Period
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: '0'
+          type: Dynamic
+        type: Values
       type: Hex
     RTC_MODE2_0:
       attributes:
@@ -647,20 +715,192 @@ data:
       attributes:
         id: RTC_MODULE_SELECTION
         label: RTC Operation Mode
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: '0'
+          type: Dynamic
+        type: Values
       type: KeyValueSet
     SYS_TIME_COMPONENT_ID:
       attributes:
         id: SYS_TIME_COMPONENT_ID
         label: Component id
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: sys_time
+          type: Dynamic
+        type: Values
       type: String
     SYS_TIME_PLIB_OPERATION_MODE:
       attributes:
         id: SYS_TIME_PLIB_OPERATION_MODE
         label: SysTime PLIB Operation Mode
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: SYS_TIME_PLIB_MODE_PERIOD
+          type: Dynamic
+        type: Values
       type: String
     SYS_TIME_TICK_RATE_MS:
       attributes:
         id: SYS_TIME_TICK_RATE_MS
         label: SYS_TIME_TICK_RATE_MS
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: '1.0'
+          type: Dynamic
+        type: Values
       type: Float
+    RTC_MODE0_INTENSET:
+      attributes:
+        id: RTC_MODE0_INTENSET
+        label: RTC_MODE0_INTENSET
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: '256'
+          type: Dynamic
+        type: Values
+      type: Hex
+    RTC_MODE1_INTENSET:
+      attributes:
+        id: RTC_MODE1_INTENSET
+        label: RTC_MODE1_INTENSET
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: '0'
+          type: Dynamic
+        type: Values
+      type: Hex
+    PERIOD_SET_API_NAME:
+      attributes:
+        id: PERIOD_SET_API_NAME
+        label: PERIOD_SET_API_NAME
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: ''
+          type: Dynamic
+        type: Values
+      type: String
+    TIMER_WIDTH:
+      attributes:
+        id: TIMER_WIDTH
+        label: TIMER_WIDTH
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: '32'
+          type: Dynamic
+        type: Values
+      type: Integer
+    TIMER_PERIOD_MAX:
+      attributes:
+        id: TIMER_PERIOD_MAX
+        label: TIMER_PERIOD_MAX
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: '0xFFFFFFFF'
+          type: Dynamic
+        type: Values
+      type: String
+    TIMER_START_API_NAME:
+      attributes:
+        id: TIMER_START_API_NAME
+        label: TIMER_START_API_NAME
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: RTC_Timer32Start
+          type: Dynamic
+        type: Values
+      type: String
+    TIMER_STOP_API_NAME:
+      attributes:
+        id: TIMER_STOP_API_NAME
+        label: TIMER_STOP_API_NAME
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: RTC_Timer32Stop
+          type: Dynamic
+        type: Values
+      type: String
+    COMPARE_SET_API_NAME:
+      attributes:
+        id: COMPARE_SET_API_NAME
+        label: COMPARE_SET_API_NAME
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: RTC_Timer32CompareSet
+          type: Dynamic
+        type: Values
+      type: String
+    COUNTER_GET_API_NAME:
+      attributes:
+        id: COUNTER_GET_API_NAME
+        label: COUNTER_GET_API_NAME
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: RTC_Timer32CounterGet
+          type: Dynamic
+        type: Values
+      type: String
+    FREQUENCY_GET_API_NAME:
+      attributes:
+        id: FREQUENCY_GET_API_NAME
+        label: FREQUENCY_GET_API_NAME
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: RTC_Timer32FrequencyGet
+          type: Dynamic
+        type: Values
+      type: String
+    CALLBACK_API_NAME:
+      attributes:
+        id: CALLBACK_API_NAME
+        label: CALLBACK_API_NAME
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: RTC_Timer32CallbackRegister
+          type: Dynamic
+        type: Values
+      type: String
+    IRQ_ENUM_NAME:
+      attributes:
+        id: IRQ_ENUM_NAME
+        label: IRQ_ENUM_NAME
+      children:
+      - children:
+        - attributes:
+            id: rtc
+            value: RTC_IRQn
+          type: Dynamic
+        type: Values
+      type: String
   userData: {}

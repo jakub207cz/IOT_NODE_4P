@@ -1,6 +1,6 @@
 configVersion: 1.0.0
 componentName: cmsis
-coreVersion: 5.9.1
+coreVersion: 5.9.2
 device: PIC32CM5164JH01048
 library: []
 dependency:
@@ -9,13 +9,13 @@ dependency:
   type: module
   version: ''
 - dependencyPackage: ''
-  name: CMSIS_5
+  name: CMSIS_6
   type: package
-  version: 5.9.1-dev
+  version: v6.4.0
 - dependencyPackage: ''
   name: csp
   type: package
-  version: v3.26.0
+  version: v3.26.2
 customDataClassName: com.microchip.utils_mh3.utils.persistence.CustomModuleData
 data:
   attachments: {}

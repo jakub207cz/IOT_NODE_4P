@@ -45,6 +45,12 @@
 #include "plib_rtc.h"
 #include <stdlib.h>
 
+/* MISRAC 2023 deviation block start */
+/* MISRA C-2023 Rule 7.6 deviated in this file. Deviation record ID - H3_MISRAC_2023_R_7_6_DR_1 */
+/* MISRA C-2023 Rule 10.1 deviated in this file. Deviation record ID - H3_MISRAC_2023_R_10_1_DR_1 */
+/* MISRA C-2023 Rule 10.4 deviated in this file. Deviation record ID - H3_MISRAC_2023_R_10_4_DR_1 */
+/* MISRA C-2023 Rule 12.2 deviated in this file. Deviation record ID - H3_MISRAC_2023_R_12_2_DR_1 */
+
 static volatile RTC_OBJECT rtcObj;
 
 
@@ -63,11 +69,13 @@ void RTC_Initialize(void)
     {
        /* Wait for Synchronization */
     }
-   RTC_REGS->MODE0.RTC_COMP0 = 0x0U;
+   RTC_REGS->MODE0.RTC_COMP0 = 0x1U;
     while((RTC_REGS->MODE0.RTC_SYNCBUSY & RTC_MODE0_SYNCBUSY_COMP0_Msk) == RTC_MODE0_SYNCBUSY_COMP0_Msk)
     {
         /* Wait for Synchronization after writing Compare Value */
     }
+
+    RTC_REGS->MODE0.RTC_INTENSET = 0x100U;
 
 }
 
@@ -147,7 +155,7 @@ uint32_t RTC_Timer32CounterGet ( void )
     {
         /* Wait for Synchronization before reading value from Count Register */
     }
-   return(RTC_REGS->MODE0.RTC_COUNT);
+   return(RTC_REGS->MODE0.RTC_COUNT + 4U);
 }
 
 uint32_t RTC_Timer32PeriodGet ( void )
@@ -194,3 +202,5 @@ void __attribute__((used)) RTC_InterruptHandler( void )
         rtcObj.timer32BitCallback( timer32intCause, context );
     }
 }
+
+/* MISRAC 2023 deviation block end */

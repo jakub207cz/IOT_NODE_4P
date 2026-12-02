@@ -1,7 +1,7 @@
 Pin Number,Pin ID,Custom Name,Function,Mode, Direction,Latch,Pull Up,Pull Down,Drive Strength
 1,PA00,Tx,SERCOM1_PAD0,Digital,High Impedance,n/a,No,No,NORMAL
 2,PA01,Rx,SERCOM1_PAD1,Digital,High Impedance,n/a,No,No,NORMAL
-3,PA02,,Available,,,,,,NORMAL
+3,PA02,SW0,GPIO,Digital,In,n/a,Yes,No,NORMAL
 4,PA03,,Available,,,,,,NORMAL
 7,PB08,,Available,,,,,,NORMAL
 8,PB09,,Available,,,,,,NORMAL
@@ -13,8 +13,8 @@ Pin Number,Pin ID,Custom Name,Function,Mode, Direction,Latch,Pull Up,Pull Down,D
 14,PA09,SCL,SERCOM0_PAD1,Digital,High Impedance,n/a,No,No,NORMAL
 15,PA10,,Available,,,,,,NORMAL
 16,PA11,,Available,,,,,,NORMAL
-19,PB10,,Available,,,,,,NORMAL
-20,PB11,,Available,,,,,,NORMAL
+19,PB10,ESP_TX,SERCOM4_PAD2,Digital,High Impedance,n/a,No,No,NORMAL
+20,PB11,ESP_RX,SERCOM4_PAD3,Digital,High Impedance,n/a,No,No,NORMAL
 21,PA12,MOSI,SERCOM2_PAD0,Digital,High Impedance,n/a,No,No,NORMAL
 22,PA13,SCK,SERCOM2_PAD1,Digital,High Impedance,n/a,No,No,NORMAL
 23,PA14,EEPROM_CS,GPIO,Digital,Out,High,,,NORMAL
@@ -22,7 +22,7 @@ Pin Number,Pin ID,Custom Name,Function,Mode, Direction,Latch,Pull Up,Pull Down,D
 25,PA16,,Available,,,,,,NORMAL
 26,PA17,,Available,,,,,,NORMAL
 27,PA18,,Available,,,,,,NORMAL
-28,PA19,,Available,,,,,,NORMAL
+28,PA19,LED,GPIO,Digital,Out,Low,,,NORMAL
 29,PA20,,Available,,,,,,NORMAL
 30,PA21,,Available,,,,,,NORMAL
 31,PA22,,Available,,,,,,NORMAL

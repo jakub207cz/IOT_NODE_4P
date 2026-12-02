@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <executable name="C:\Users\jakub\Desktop\IoT_4P\IOT_NODE_4P\out\IOT_NODE_4P\default.elf">
+    <memory name="program">
+      <units>bytes</units>
+      <length>524288</length>
+      <used>15933</used>
+      <free>508355</free>
+    </memory>
+    <memory name="data">
+      <units>bytes</units>
+      <length>65536</length>
+      <used>1390</used>
+      <free>64146</free>
+    </memory>
+  </executable>
+</project>

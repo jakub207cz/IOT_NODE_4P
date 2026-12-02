@@ -59,6 +59,9 @@
 #endif
 // DOM-IGNORE-END
 
+/* MISRAC 2023 deviation block start */
+/* MISRA C-2023 Rule 7.6 deviated in this file. Deviation record ID - H3_MISRAC_2023_R_7_6_DR_1 */
+
 // *****************************************************************************
 // *****************************************************************************
 // Section: Data types and constants
@@ -73,6 +76,15 @@
 #define Rx_Get()               (((PORT_REGS->GROUP[0].PORT_IN >> 1U)) & 0x01U)
 #define Rx_PIN                  PORT_PIN_PA01
 
+/*** Macros for SW0 pin ***/
+#define SW0_Set()               (PORT_REGS->GROUP[0].PORT_OUTSET = ((uint32_t)1U << 2U))
+#define SW0_Clear()             (PORT_REGS->GROUP[0].PORT_OUTCLR = ((uint32_t)1U << 2U))
+#define SW0_Toggle()            (PORT_REGS->GROUP[0].PORT_OUTTGL = ((uint32_t)1U << 2U))
+#define SW0_OutputEnable()      (PORT_REGS->GROUP[0].PORT_DIRSET = ((uint32_t)1U << 2U))
+#define SW0_InputEnable()       (PORT_REGS->GROUP[0].PORT_DIRCLR = ((uint32_t)1U << 2U))
+#define SW0_Get()               (((PORT_REGS->GROUP[0].PORT_IN >> 2U)) & 0x01U)
+#define SW0_PIN                  PORT_PIN_PA02
+
 /*** Macros for SDA pin ***/
 #define SDA_Get()               (((PORT_REGS->GROUP[0].PORT_IN >> 8U)) & 0x01U)
 #define SDA_PIN                  PORT_PIN_PA08
@@ -80,6 +92,14 @@
 /*** Macros for SCL pin ***/
 #define SCL_Get()               (((PORT_REGS->GROUP[0].PORT_IN >> 9U)) & 0x01U)
 #define SCL_PIN                  PORT_PIN_PA09
+
+/*** Macros for ESP_TX pin ***/
+#define ESP_TX_Get()               (((PORT_REGS->GROUP[1].PORT_IN >> 10U)) & 0x01U)
+#define ESP_TX_PIN                  PORT_PIN_PB10
+
+/*** Macros for ESP_RX pin ***/
+#define ESP_RX_Get()               (((PORT_REGS->GROUP[1].PORT_IN >> 11U)) & 0x01U)
+#define ESP_RX_PIN                  PORT_PIN_PB11
 
 /*** Macros for MOSI pin ***/
 #define MOSI_Get()               (((PORT_REGS->GROUP[0].PORT_IN >> 12U)) & 0x01U)
@@ -101,6 +121,15 @@
 /*** Macros for MISO pin ***/
 #define MISO_Get()               (((PORT_REGS->GROUP[0].PORT_IN >> 15U)) & 0x01U)
 #define MISO_PIN                  PORT_PIN_PA15
+
+/*** Macros for LED pin ***/
+#define LED_Set()               (PORT_REGS->GROUP[0].PORT_OUTSET = ((uint32_t)1U << 19U))
+#define LED_Clear()             (PORT_REGS->GROUP[0].PORT_OUTCLR = ((uint32_t)1U << 19U))
+#define LED_Toggle()            (PORT_REGS->GROUP[0].PORT_OUTTGL = ((uint32_t)1U << 19U))
+#define LED_OutputEnable()      (PORT_REGS->GROUP[0].PORT_DIRSET = ((uint32_t)1U << 19U))
+#define LED_InputEnable()       (PORT_REGS->GROUP[0].PORT_DIRCLR = ((uint32_t)1U << 19U))
+#define LED_Get()               (((PORT_REGS->GROUP[0].PORT_IN >> 19U)) & 0x01U)
+#define LED_PIN                  PORT_PIN_PA19
 
 // *****************************************************************************
 /* PORT Group
@@ -1019,6 +1048,8 @@ static inline void PORT_PinOutputEnable(PORT_PIN pin)
 {
     PORT_GroupOutputEnable(GET_PORT_GROUP(pin), GET_PIN_MASK(pin));
 }
+
+/* MISRAC 2023 deviation block end */
 
 // DOM-IGNORE-BEGIN
 #ifdef __cplusplus  // Provide C++ Compatibility

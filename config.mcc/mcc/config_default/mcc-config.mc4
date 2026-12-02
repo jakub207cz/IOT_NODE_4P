@@ -1,12 +1,16 @@
 configVersion: 1.0.0
-coreVersion: 5.9.1
-spaHostVersion: 1.3.0
+coreVersion: 5.9.2
+spaHostVersion: 1.3.1
 device: PIC32CM5164JH01048
 deviceLibrary: {}
 groupModules: []
 modules:
+- HarmonyCore
+- atecc608
+- atecc608_0
 - cmsis
 - core
+- cryptoauthlib
 - dfp
 - evsys
 - nvmctrl
@@ -15,12 +19,20 @@ modules:
 - sercom0
 - sercom1
 - sercom2
+- sercom4
 - stdio
+- sys_time
 generatedFileHashHistoryMap:
+- file: ..\src\app.c
+  hash: 632c78c323cb9f8c6359f20337440c08f8461eb4b0304552b6a3cfd5c4052620
+- file: ..\src\app.h
+  hash: 8e35d8509552a4d1d6e6f123ad75694cf784a707f7dac592ed33b55121aa8e28
 - file: ..\src\config\default\PIC32CM5164JH01048.ld
   hash: 7f48858aa6a44ff9bba0351aaadb5f4f8e092cd5622a3fd22cec3681e72cf8e4
+- file: ..\src\config\default\configuration.h
+  hash: ca49f5d53c064a66dbaffb4dec5f4a856ef9ccf8d560551ae9ba3024eacc1d40
 - file: ..\src\config\default\definitions.h
-  hash: 418653f535c4d7202291fd55b86e5567cc10022df5b98aa764ef3c7f2d074e04
+  hash: 8f951f1ab8808cb1109fec2b2e9d168d28e5a686b5e509107ff0a7e7ea8527fb
 - file: ..\src\config\default\device.h
   hash: 028a8ade942049353fea645d2a076e9ec65e3b2f067651c94c822da007c01c73
 - file: ..\src\config\default\device_cache.h
@@ -28,17 +40,239 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\default\device_vectors.h
   hash: 37bd7d3bf4003020da528d5384184693500570275eb87bc0aa635a1ed0a04a02
 - file: ..\src\config\default\exceptions.c
-  hash: d1567a190561858cc1cb7e796cf1a29720e52b9799bbd88b087993d8539e137f
+  hash: 4460457d985f664a3dcd5a719dd869dec9348b072e04671de668948ee99faa56
 - file: ..\src\config\default\initialization.c
-  hash: 88f6602aa4aee98a900641ccafc0c4a70f9cf9035bc1b16fd5a1d76a7f088460
+  hash: 2f4189cce755d6a3f5672f97d380d1f61ce02f6c56fb63dfe56501c1782df01d
 - file: ..\src\config\default\interrupts.c
-  hash: 76e282e9e6f208ca4cf220a6c355176b1af12da6d8b1a84c309a33be1362ae19
+  hash: 52ad6b237ad1a9e1748873c665f7c4a10531e54ebcbf77f6d9c0f6ac1ddf0231
 - file: ..\src\config\default\interrupts.h
-  hash: 7a35e71d4d9c6e0ea3ec567b7b69c378dbb7fe8076be35cca5d05f20568e9d79
+  hash: c77b0ff2af450b2537ac20634b5d9cf2318a1f8c6c10a1859b563879af463242
 - file: ..\src\config\default\libc_syscalls.c
   hash: c9afc1b1257829415a1a6746ce3744f0a768b339d59fff2ab3ca1fab58b2a916
+- file: ..\src\config\default\library\cryptoauthlib\atca_basic.c
+  hash: f7da408b3171c46373bdb750294b3658ac5ca1f7b1377a8aeb4a56d4aee4674e
+- file: ..\src\config\default\library\cryptoauthlib\atca_basic.h
+  hash: 1927a668409bf22db7b65d50181cd78479ea31254facb52a8e933588d7840946
+- file: ..\src\config\default\library\cryptoauthlib\atca_cfgs.c
+  hash: aeb8c0a65885d0e3796227dc7a0c3198364731dc691fcfa5bb8022a2adfe383b
+- file: ..\src\config\default\library\cryptoauthlib\atca_cfgs.h
+  hash: 37a5300983c2ad784b2f74b5e3088ef5714c698d345cdf93c40b42634e396116
+- file: ..\src\config\default\library\cryptoauthlib\atca_compiler.h
+  hash: 8b94815a3263ad7aeded55467e4d3b080a3072269afed5b1da7c2bb686d66502
+- file: ..\src\config\default\library\cryptoauthlib\atca_config.h
+  hash: 8d909cf3584982493c1914a4447fab030735007e39d0c89c8f3e710515af5253
+- file: ..\src\config\default\library\cryptoauthlib\atca_config_check.h
+  hash: 3746681991e343d0b1d9668bbf3a4d5befa5cdd02b9f8c4cda21ffaeb7ef1ff9
+- file: ..\src\config\default\library\cryptoauthlib\atca_debug.c
+  hash: ab50ae7c64d8b606fd0d0eb7eea10bce61bec3cb46c1ff17f7980c4781aec91a
+- file: ..\src\config\default\library\cryptoauthlib\atca_debug.h
+  hash: 23a0ce23d39560842fce8c7ee682597744df8876c17707c9fecffa74e05089de
+- file: ..\src\config\default\library\cryptoauthlib\atca_device.c
+  hash: 06cc6ad7c986c61834fc633ea3d1425ca3f2cd5402b05a42b1be37d1e71b0679
+- file: ..\src\config\default\library\cryptoauthlib\atca_device.h
+  hash: 7d599b32417ebe396ec95214055dae04ac09e3e0b8bb1550232dc669318d6c55
+- file: ..\src\config\default\library\cryptoauthlib\atca_devtypes.h
+  hash: 2d4ac634b65e4a18b6230d63c9ef9b4e9e1ee3fadfbdce9f51672319164b979a
+- file: ..\src\config\default\library\cryptoauthlib\atca_helpers.c
+  hash: 8b385d152d237a52e1e3c43d888e378c692fa0ba37083f9a4623fc50a8e23e26
+- file: ..\src\config\default\library\cryptoauthlib\atca_helpers.h
+  hash: 47812be948d5ede30f5164e4f10ba5114f79af3548538634c223b1a5d703e6a6
+- file: ..\src\config\default\library\cryptoauthlib\atca_iface.c
+  hash: 8332ab16f88ea616cc2023b2317205ed70412dc2b60115e25f5b27e2b3ed2bfe
+- file: ..\src\config\default\library\cryptoauthlib\atca_iface.h
+  hash: f1a590e5be4970b630a9b607659eb79ee748be8faa360ab678bfe09d8c1df629
+- file: ..\src\config\default\library\cryptoauthlib\atca_platform.h
+  hash: 3960ec12987511421aec2ef46a1072fa2a0fc336c30b0dce151b4ac7e234d019
+- file: ..\src\config\default\library\cryptoauthlib\atca_status.h
+  hash: 0bb9293faa486676a29ec8f74923e529fbad6fdfcb797b5d724ecc2b194f02f9
+- file: ..\src\config\default\library\cryptoauthlib\atca_version.h
+  hash: d4a6632c8a2bf2f32f9482e906db01403ba89f7e18e47b8aff3c6187dc867419
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert.h
+  hash: 6adfb60381893a69e7d6a15cda9eabfc213e7c2ad2558bd6a0fe43614087af2c
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_check_config.h
+  hash: 19c5b48fe5eca97e431125b4da90aafca2584a2d625ba3cca776702a133d4f01
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_client.c
+  hash: a3b23db368c00e5cbb61e62f539532284ec7ebf00d9187f119385fdbb0a3023c
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_client.h
+  hash: 1e126a55eaa05f38e9be3eb348cf77f1c45f950ac455ad6f4a78ffc444c52efc
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_date.c
+  hash: f0e75f8d0cee1c9355a782c08568bfde9b607ce8ab9edcf67f19a679df54733d
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_date.h
+  hash: eff2d9e6eb5fc35cea87522b5d8496c2bf88f7d312b00ea6549bccbf964a40d3
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_def.c
+  hash: ea58cd69a07872af2f9829384f3cc9670795351002f4eb1dcb36f17e07c02d04
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_def.h
+  hash: 185cca3cf5d6e80d3ace069b56d54fed3cd4225f20475faecc07f7a6a8806136
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_der.c
+  hash: b536a5517dbe1fed3247195fdbd015c1b43b6f34cfdfd39cd76817f2bf2e6441
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_der.h
+  hash: 01786a045b54f78cb30ed08252dab7b0ad16f9b9d319416051d4d66b92afcd63
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_host_hw.c
+  hash: 1b4fc78ca2da1fe22e5e87abc08d264162a5babfd3b16b8c93456476723ab0d7
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_host_hw.h
+  hash: db384af8d810cbc3085b46d5c41b9500df392630d098669dac9291dcb673931e
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_host_sw.c
+  hash: a228ee7c84df7fd9f06b960c90f0574887897087c017c9aee8bbf4cd81f1afc7
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_host_sw.h
+  hash: 465b04072de77e3bd8deb635c2a4d841601fc7e7de82a1892fda2979010ef2b4
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_pem.c
+  hash: 541806d24cdca8d8a2460ed7e18235ebfa38a12f24d2adf30924d1855352e220
+- file: ..\src\config\default\library\cryptoauthlib\atcacert\atcacert_pem.h
+  hash: 353edf889f9af21b9f26b8fa5c56dc756ae961d26b4f926a71d4c18949dd9b05
+- file: ..\src\config\default\library\cryptoauthlib\cal_buffer.c
+  hash: c6d9ecd546f469eb662a9db91eb6cff9050ce0a18418d036e0d3d0b48e22bd02
+- file: ..\src\config\default\library\cryptoauthlib\cal_buffer.h
+  hash: 3117d856edacb42a67c510a9aa04303441b6cd41bcca0ffa993a30ecf0c62205
+- file: ..\src\config\default\library\cryptoauthlib\cal_internal.h
+  hash: acf90b7ea630fce2546602e3d8325cbc658f71944f2e38ccc69e1cf844fddf90
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_aes.c
+  hash: 3f93a1da824c66678b6af6cb74637769afb0664674ff3dae0bdcdb61065ba43e
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_aes_gcm.c
+  hash: 4e5195f6d390bffc8fa7ce36dbd418b89927bfb75a7a83fb7c0fbf6f942c2be7
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_aes_gcm.h
+  hash: b8a35affa9b9a69a88761fa9ea06a482c5334bec6c7a76804ebb54d9b26435c1
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_basic.c
+  hash: efea8c1287c78706dc0e77141568ba06ce8f0f073b6a4abb46a6c446dc46080e
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_basic.h
+  hash: 33a334eaeae42dfd8fa5b07274d71cfa5ec069521c6942a5032c641e1ac0136c
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_checkmac.c
+  hash: f184f614e0d2ecbda3d5b3d6e5f19718bc81c4eb7d5e55b4a881f013eb6f4f11
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_command.c
+  hash: b1c9f909a0815911dc6fc248a608f0338bfc30fc98690aa6e907a78f8e5251cc
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_command.h
+  hash: f07986d9a0e79b9ed9a01fd1ea9e0cdc35b8c4e2746307e0f9028af3a5a34e8f
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_config_check.h
+  hash: 8823bd284005fd4c6e01adbe1357224361795407359244451e9e55d4ae6b562d
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_counter.c
+  hash: 04fd7be3903cb45b3f4fca4e2a72523a576e618cae76dc315c0165184b312957
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_delete.c
+  hash: 5e1b6c56b27c926826bdbf91a6fb9082914d22c8cc8ef7a4b96aa239e1a3cc99
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_derivekey.c
+  hash: 6426e6ef4c40680f09d446d299e15009d6e200996e34021370c303fa8e70f4b0
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_device.h
+  hash: 682bbcc3731a8e0b9d9350eb526075bbd048ddbeb13d5e5502eb9700e8060285
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_ecdh.c
+  hash: 080e17f855eb7a6f07c3700dd3c1d8f9ce535a01e8a270acf6e8a79807ca8efd
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_execution.c
+  hash: a31181598062350ace443e62b93d54616aa24cd329a874c84452506f652a68b6
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_execution.h
+  hash: 351f9658625c409dea3cc7b449964b7d4f1e97313e03890d8dd3272e35b0de28
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_gendig.c
+  hash: 70896233a90898c97d025447e4bdde2bea3a3c4249a0cc19c95d63090734db80
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_genkey.c
+  hash: 9dac9dc514c59a1e8de9847a1274d87ecdc2eb0aa5f5d3968cff2bea91896b35
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_helpers.c
+  hash: c6b4f3f5c561da1c468a4132be0e3314bfecb4d9f45c4fc2cdeee66198663436
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_hmac.c
+  hash: 4c4b3efb62caa03ca48246f4d8099e643c58b477fdab75c21d28253300b80344
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_info.c
+  hash: 1f165f29b3408754cffbf631248dd6ae5d767e09cfd9b106e851315b8f50c720
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_kdf.c
+  hash: 20eece4404654263a9c9b488cd7e9664ca23745354f36756483e65e4cb326c04
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_lock.c
+  hash: ef6dc76b9dc738893035d0cb229601d8688a4e5c6b04b670c6400d7c18756bed
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_mac.c
+  hash: 703d07209806662032710e9093e0a925898194a0d9f7503c8ed2bc866817bc32
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_nonce.c
+  hash: 9ea320782c791ec9ec20b5320a6c62cd9438fa39e6e7c5838a545d086f7e2728
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_packet.c
+  hash: aafd866ce1d05e40170f2c26104e5bf90a80d180554ef95bd00a57e7e555bae9
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_packet.h
+  hash: ef7dcd45f681b6583c655a05175f52c89f35d5555c6be42726a1edb3f6735a85
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_privwrite.c
+  hash: 0e1adb8a55ed6ea4a630ca97a18525989c9427a0b2ed5cc3df41d97848a23031
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_random.c
+  hash: 1952babd96b9bb1ff03e23a1e9db1f0f8aa908aa4e2989d586ae0fac9382ed36
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_read.c
+  hash: 29f57555fab8169f60bb50f15a029a0643f2c4b08e9bd8d7f6bce758e07b375f
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_secureboot.c
+  hash: 1714af9e31e889bb0c13fb30a2ab5ee02cc3e5927e66329eadfe01e81c8c65ce
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_selftest.c
+  hash: 79317642c0071de956f8ce472b737e6274ef8637a323524a5fd4d445e5a17817
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_sha.c
+  hash: d327ea72f5eb97a8fcaf8f8d105bac4b8bfdaa233ce7dd764ee4e3274f082bf3
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_sign.c
+  hash: c1edf850306f9e7b458cbbf536cc4890b0f53304b72e1fc8d76d00901fd92ddd
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_updateextra.c
+  hash: 32f9ef23da50163ba86c8ae112642bb7f6485a9ec2f6598b4037150cb94ef25f
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_verify.c
+  hash: ed73bca2a775ab4ea6013144bbd078985399e301b99e8a1064b00f5288465c63
+- file: ..\src\config\default\library\cryptoauthlib\calib\calib_write.c
+  hash: c56be3789ac6a42d001e85e34c91cd955ad01e24c7315f8faaffaa9fc4f683f0
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_hw_aes.h
+  hash: 49266d29cd5ba0cfec8897da2b8195e074596fdc69e1e3aff6cbdbaf367c3572
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_hw_aes_cbc.c
+  hash: 20af7bddabe6fe3738ee170d03bf5343437ec6714649c7bcff6bba358a147437
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_hw_aes_cbcmac.c
+  hash: b15077f903b4d7613610f972ee8f96345c5371900d3373e193d3c638d2513d0f
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_hw_aes_ccm.c
+  hash: c17062148c3986eda3d202f7445b941ca2a7d8a9308ff1069b0d111f4cea80d7
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_hw_aes_cmac.c
+  hash: 24a0a5fec7ae63e7728aa3101440b7560e174332cb65b7a391f362dd2cc4c3e8
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_hw_aes_ctr.c
+  hash: cadb7995e00260e882f71bb1954328e50391bd030d517727ad61eee2343bcd0a
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_pad.c
+  hash: dcaec7181a000d7c42331e0493f70b84d572f5f5ffd57bb119a6e63c05226c67
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_pbkdf2.c
+  hash: e82c728bc00d2eaef74bf7f600b65f07ed5a3516bc774f49224b1a10f4bc038b
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_sw.h
+  hash: b6aaf5cdc311954d4dc1f7fe3243cf465e97c870c04444bd1c5ee4dce44c649e
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_sw_aes_gcm.c
+  hash: 1f256fea251ef5e7f7a890fc6298957ff875f71b69d4cd296f3dcf6cf9b30d7c
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_sw_sha1.c
+  hash: 23c6433608f0e6e5301b8733b9e55258894199e5218f2606d18195d7d467b3bf
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_sw_sha1.h
+  hash: fe311db9cbcade7934ecbd7ddb569c6defa1b4b3db64786cf189d4bde6d62fdb
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_sw_sha2.c
+  hash: 56367a492637725e726f4f6a8bdb8fb7e7f3b789d5c2dc93457914c8e8c47c54
+- file: ..\src\config\default\library\cryptoauthlib\crypto\atca_crypto_sw_sha2.h
+  hash: 4e05e69b26569583681bdd7842b5260747bbe0ef3c339add2199ea918237d2f4
+- file: ..\src\config\default\library\cryptoauthlib\crypto\crypto_hw_config_check.h
+  hash: c012430a4e93330ad3475ca291c9f7957292e7405eb8dc02fc0c1a90fc1bb197
+- file: ..\src\config\default\library\cryptoauthlib\crypto\crypto_sw_config_check.h
+  hash: 49d9dad90166acdc28d89dee8f28c9df652614801f6b83b9a82398ffe1ed131d
+- file: ..\src\config\default\library\cryptoauthlib\crypto\hashes\sha1_routines.c
+  hash: 0e00f27b55cad7f565c1d92a143636b958e46a373f2e996e2ce8a472bb181148
+- file: ..\src\config\default\library\cryptoauthlib\crypto\hashes\sha1_routines.h
+  hash: 16c4945e86582adfe89fb851f377c2ad8086ed7661f47b92039f83b67e6bd59b
+- file: ..\src\config\default\library\cryptoauthlib\crypto\hashes\sha2_routines.c
+  hash: 70ae7559442bc643b6920d91de64a181240aefc30c08476d7f58d6010af84243
+- file: ..\src\config\default\library\cryptoauthlib\crypto\hashes\sha2_routines.h
+  hash: b575f5c13ecedee249fb35fc7bbe115e4ec787e21dfc2ee31d21d4599a3a42bb
+- file: ..\src\config\default\library\cryptoauthlib\cryptoauthlib.h
+  hash: 95600b15eed137184418b2563f23ed9528ac3835d9c39b160dc025ee8d7aa15c
+- file: ..\src\config\default\library\cryptoauthlib\hal\ATECC608_0.c
+  hash: c65d9e985c903bf41a16f8d9368c6c4307f11e2dd41c7d14ab86fb7339052b75
+- file: ..\src\config\default\library\cryptoauthlib\hal\atca_hal.c
+  hash: 0c203ee9f0ecfd6d21eab4c3bbdf3da2d9833065b263f02b7e314a4a44c631d4
+- file: ..\src\config\default\library\cryptoauthlib\hal\atca_hal.h
+  hash: e32d661702e59d4ccb381453170c3238ac358d50c75ae873891de22ea47edf3b
+- file: ..\src\config\default\library\cryptoauthlib\hal\hal_cortex_m_delay.c
+  hash: 1a7a6e5020585497f334c8e25d884e24abd762091938c4a0917922aaabd6221c
+- file: ..\src\config\default\library\cryptoauthlib\hal\hal_gpio_harmony.c
+  hash: 1447249dc0b183b555b33ed87f4f430cd2e0332cc6d6da36f89025bfa1da3e27
+- file: ..\src\config\default\library\cryptoauthlib\hal\hal_harmony_init.c
+  hash: fd0ae19fa3d7c6828598ed465b947eda87b010f7053e983d11e64608b6db1743
+- file: ..\src\config\default\library\cryptoauthlib\hal\hal_i2c_harmony.c
+  hash: 3fb03ae431b39b4564a6e3f48db4d74762a054f04a0556bb1abd46b9c9ea272f
+- file: ..\src\config\default\library\cryptoauthlib\host\atca_host.c
+  hash: c99495e5b55302a9ae09408098df2f3351c6b735352c626d0ecb9e5ead3cfca7
+- file: ..\src\config\default\library\cryptoauthlib\host\atca_host.h
+  hash: e7e05cf1ae434082d82b98d47486335c0cc0eaad0d6b48828c30ed6150543534
+- file: ..\src\config\default\library\cryptoauthlib\host\atca_host_config_check.h
+  hash: 95b5cc896ccee7d3d30148c40e8f48a7fb63245cddcc0c2882ae418c3f202794
+- file: ..\src\config\default\library\cryptoauthlib\jwt\atca_jwt.c
+  hash: 8836296327cc6656987a6c2a5c47aa77cd105976ee25c3532246bfa73a1c2885
+- file: ..\src\config\default\library\cryptoauthlib\jwt\atca_jwt.h
+  hash: 028cd9ae05e746638a7891f8fada69674b5f2c1134c9ec553429d091e1bb2d2f
+- file: ..\src\config\default\osal\osal.h
+  hash: 1cfe3b61d9693b2369922041eef33fe16b3c1ccd9c85d4ded808b805f90a869c
+- file: ..\src\config\default\osal\osal_definitions.h
+  hash: 5f0a2513a093b6d228e2b50646b204923a82047335a47f3d35a2938309ab6f37
+- file: ..\src\config\default\osal\osal_impl_basic.h
+  hash: 158c4107f883f6d8c0244b73273361d1ca2ebd57c0934572b11a25c532fd22c5
 - file: ..\src\config\default\peripheral\clock\plib_clock.c
-  hash: 74da4d348001fa9ade8efb93f53fe60e5eb037c26245e34dbf9227c5f8793551
+  hash: ec40ada97df33dbaf95a997f568cb95664da9e070b7b27028118dc6bfc354d5e
 - file: ..\src\config\default\peripheral\clock\plib_clock.h
   hash: 01c269741541514e997ef61546f4dbb0e23f66e27c6a957162557f13b4638baf
 - file: ..\src\config\default\peripheral\evsys\plib_evsys.c
@@ -46,7 +280,7 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\default\peripheral\evsys\plib_evsys.h
   hash: f7d08eb8162f271ce1db384c082586a6624e506aa7f502c64c4ab5a1aadac47d
 - file: ..\src\config\default\peripheral\nvic\plib_nvic.c
-  hash: 5b194f7e87d89f47e436bf4f26358bb94082d25f0beec9d57aaf67e787aded77
+  hash: 0740fc723fa9cfb48dc06cb204e9f6fd53dd4763270c0ea4c6c72efa28213bba
 - file: ..\src\config\default\peripheral\nvic\plib_nvic.h
   hash: 9936ac782115af41003255283fa2f603f4ff2212d16275b7c80ea8d067a9e208
 - file: ..\src\config\default\peripheral\nvmctrl\plib_nvmctrl.c
@@ -58,61 +292,95 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\default\peripheral\pm\plib_pm.h
   hash: b327e56856e773605cb0ba5abe0374485defeeb4b148520a145defebee77158b
 - file: ..\src\config\default\peripheral\port\plib_port.c
-  hash: ef0a9bf3b6de9923f89f180abe47542a5b5f910b332fc5f7dc4423f07dda3f85
+  hash: 819abf4613bfb10d5c197eca1025df46c41c9d5ec0c8b44611790923619c28ac
 - file: ..\src\config\default\peripheral\port\plib_port.h
-  hash: 1c845986bf5e90f9cbe14d61fcce489b53646a9bd8e3fd167f1a3a092e53e10f
+  hash: bc8209df85e37a82243e0c6249b9c55736b11257ad453344c55c3454dd459894
 - file: ..\src\config\default\peripheral\rtc\plib_rtc.h
   hash: 92e9a13ceda691e011ad7efff84d616e8466f744723f8135850fc171fd53ac3b
 - file: ..\src\config\default\peripheral\rtc\plib_rtc_timer.c
-  hash: faa3a9ac8e024ca53109dffdce1173ebc6b5dbaa584c0b136dcafb47bc3221e4
+  hash: 8f32dcc4a779c964db7af72002fc73d3b9a26b8da6016b9be6f8a028cbb4a84c
 - file: ..\src\config\default\peripheral\sercom\i2c_master\plib_sercom0_i2c_master.c
-  hash: b203c14222bf463bfe4c81be6ced6441cb47a31cebd010e6414e0110f362f015
+  hash: 41f5c4335dff3fe2e132ae32574c4b12c634374e36e3d31c12a8379084fbca23
 - file: ..\src\config\default\peripheral\sercom\i2c_master\plib_sercom0_i2c_master.h
   hash: 4f6e57019bee0003e723687d36ab3ec995dd9c604ff82014b106043ae1e1aaec
 - file: ..\src\config\default\peripheral\sercom\i2c_master\plib_sercom_i2c_master_common.h
   hash: f167b04b3c6a0f83fe41b7b6f810cbf0a48b8ca7d5a747b76463dd53d3c1a2a2
 - file: ..\src\config\default\peripheral\sercom\spi_master\plib_sercom2_spi_master.c
-  hash: 3e152c55cf556847f8b26cf04932d82e1050dc9511eb66a0ad9aec85b6e21793
+  hash: 7be0f7fd71c3494def48ca10810a3c98eb98afbac2c75659f485f29a04295ddd
 - file: ..\src\config\default\peripheral\sercom\spi_master\plib_sercom2_spi_master.h
   hash: c558db3860f3f81dea950f84ed9ea3c07634dd0368302968a49a43a52818395a
 - file: ..\src\config\default\peripheral\sercom\spi_master\plib_sercom_spi_master_common.h
   hash: 06e3c7813e1608b5008e3c8955569f9cff04bef321a34c35421f7979368a4ada
 - file: ..\src\config\default\peripheral\sercom\usart\plib_sercom1_usart.c
-  hash: faa923eb2cd0fcaba42f136a2375c58ab0e0ea7b55ea6ec9fa0425a946c38dca
+  hash: 9f50c0dbf06b3f5e21c7f78c3528262fb1288830f99dc296163f6811b14992bc
 - file: ..\src\config\default\peripheral\sercom\usart\plib_sercom1_usart.h
   hash: 131d024524629e67c95f5c2257aef054efb11266db35c6f1b5c020e0cb75d56a
+- file: ..\src\config\default\peripheral\sercom\usart\plib_sercom4_usart.c
+  hash: 52f9924ee78bfb5600539eaaf977e33580f376207e06434f5432a66d7447fcff
+- file: ..\src\config\default\peripheral\sercom\usart\plib_sercom4_usart.h
+  hash: 05e5d58beebde6ee9922e3dd2c192792e76a2ba5443969a6696fecbd5414fbf1
 - file: ..\src\config\default\peripheral\sercom\usart\plib_sercom_usart_common.h
   hash: 3653b66472c558c50f7037a1dd25d2678e9a13aa718f3c53a2195e6f3919ea48
 - file: ..\src\config\default\pin_configurations.csv
-  hash: 3bd5e2d31af9837db421cfbecb9e779bc0092fa4c54ae10ee339b856b9fa49ee
+  hash: 64690e328f1806d41e3d61dc8bad4dedaeb1a8b046dcb51acc33ed280490cb91
 - file: ..\src\config\default\startup_xc32.c
   hash: 94d5747e403f5e3307f1207e4e51032561b25d8e885100b0097eb1979bb9d8c2
 - file: ..\src\config\default\stdio\xc32_monitor.c
   hash: 5b21c08cf1b699e41f3d722865c473d6e32c68356c05b13ce457a7faed279e97
+- file: ..\src\config\default\sys_tasks.h
+  hash: 21f254f497a18a024cd00128d06c4776c2643f867a460c1ba9880a7dd41a8d56
+- file: ..\src\config\default\system\debug\sys_debug.h
+  hash: 4162d9e1fab93b8b33f6c8a24726f5dc287ea05c31e3ab984c3c920c725d0882
+- file: ..\src\config\default\system\int\src\sys_int.c
+  hash: 4281667cc2b84c9e4be1f0dfb3f7d42b77d36c5dcf6513d29ff40262f746cfc6
+- file: ..\src\config\default\system\int\sys_int.h
+  hash: d8207e3358a37e8e964cd563150eda15ac17ec512b6e3c221f5603d9fa2da0ca
+- file: ..\src\config\default\system\int\sys_int_mapping.h
+  hash: 8e6e231f4debf9f25707af7aa1af1f07fbd93596e8045030991b7685290d354c
+- file: ..\src\config\default\system\system.h
+  hash: 2b75f8e370e5cb2c54f70da7351ee149f0d5a7673e700f39b373099716b31b55
+- file: ..\src\config\default\system\system_common.h
+  hash: c9f34bd226f8efab12f5766e77f8355996cd0430b50e0f6ee30258664c494984
+- file: ..\src\config\default\system\system_module.h
+  hash: 7bfe351ce506b843c61e5be013b6e3bf2a6253d73f5db189dbaf0c4f494cb75a
+- file: ..\src\config\default\system\time\src\sys_time.c
+  hash: 43de5f42d1737ea2d8b5a51bdc187f9914740a6c7118d7e6b67b047749a9766b
+- file: ..\src\config\default\system\time\src\sys_time_local.h
+  hash: b5911e9527666f333c003f69b86f92b9b88712a365d0d5f92c6e816e9f43b4c6
+- file: ..\src\config\default\system\time\sys_time.h
+  hash: 6357468f7670698b16bfb6439d9919ed38eba99d4f03277a8b43ac34586fa1b3
+- file: ..\src\config\default\system\time\sys_time_definitions.h
+  hash: cc0d00616cb683322f8a66b8c5afce4d65e5a5b972c613d6e562f9a5a5d47c8f
+- file: ..\src\config\default\tasks.c
+  hash: 36364a39e784157f4aac281dfecc1f19be971c9935e6299a6f37a78cd98d1d46
 - file: ..\src\config\default\toolchain_specifics.h
   hash: a4f1774c6f1f8c6cd522567536c9e9d75ca63259b868015ac9b0fb0aeeffe1f4
+- file: ..\src\config\default\user.h
+  hash: 451e0878e9fcf6cf9fab046c1452ea662757988346c7f39e6bc98478ca25f995
 - file: ..\src\main.c
   hash: d3c233d419e6304bfacbafc18cc68c0f5c26e365f23b20ea40ccfac458f664c5
-- file: ..\src\packs\CMSIS\CMSIS\Core\Include\cachel1_armv7.h
-  hash: 6cdb5b324f2fd1bb5b2f47298ba6e6777e735d7cad3bb8d942cd36e2c6e65328
-- file: ..\src\packs\CMSIS\CMSIS\Core\Include\cmsis_armcc.h
-  hash: d074534d7106cec83474b3b0a897bd2553e1a8895ecbd54f4f4fb25928066eee
 - file: ..\src\packs\CMSIS\CMSIS\Core\Include\cmsis_armclang.h
-  hash: 11b39b96ddc1125124762b3423a77b90dd40ea5b4582a3513830245046b24311
-- file: ..\src\packs\CMSIS\CMSIS\Core\Include\cmsis_armclang_ltm.h
-  hash: 8621969ea669a1b230ff2125a760ef66d575c48cb45e9e457f768909abcbda46
+  hash: 28f5b17e0ba8b9b8246d96a9965bc6c17bb444a08f6c3d236f9378cc2a1e4f96
 - file: ..\src\packs\CMSIS\CMSIS\Core\Include\cmsis_compiler.h
-  hash: 869640702d811c4c63abb52206715c891a93fd03be954df5ad40d378355af3d6
+  hash: 82ba5628fae14994198ee8d50046ec866f4bef91c7802df006f0f3471e0740c2
 - file: ..\src\packs\CMSIS\CMSIS\Core\Include\cmsis_gcc.h
-  hash: 3d4e265d0aa42f888385ccf073666e6ebb5ec9f834760b9da27c474e177f708d
+  hash: 51c3818673f6a1a37da53119e1204e928b66662222d250158678732a2c8a15a9
 - file: ..\src\packs\CMSIS\CMSIS\Core\Include\cmsis_iccarm.h
-  hash: f28119adbc81fb0e3c957c9aebe8fb423ad93634e76ead3caa2b0818d2e123ae
+  hash: 14fbd9cebcc262ae7654044320071f73a17e916b68af76efaf6255cef6a8f8b2
 - file: ..\src\packs\CMSIS\CMSIS\Core\Include\cmsis_version.h
-  hash: 8cda7ac3ff6f0eb5e83c4fe613dd195151b24da54167f5c3c007e599a03f1edc
+  hash: a31100b58f7c880f1a0ace46915932bc0322493a10a5614f19d45b8a1782d69a
 - file: ..\src\packs\CMSIS\CMSIS\Core\Include\core_cm0plus.h
-  hash: a19e24c136145b4c72630d0ab7c83a7aef010f3ba165e34c56a05057a2d9fed5
-- file: ..\src\packs\CMSIS\CMSIS\Core\Include\mpu_armv7.h
-  hash: de1b5eb9ed566527b66dc06f4ecb6a43ab6800f7dac47e87c9cb42984dca41bb
+  hash: b0df53995242f43719354036873bc7255725667aecbe64c2d1cfdfcd7f0a65cf
+- file: ..\src\packs\CMSIS\CMSIS\Core\Include\m-profile\armv7m_cachel1.h
+  hash: 23047b4e25f30c53e836dd1be887b899b2de11e9317493b29fa82e492ddb71e3
+- file: ..\src\packs\CMSIS\CMSIS\Core\Include\m-profile\armv7m_mpu.h
+  hash: a3a658d8e8df70b019484fb3780bbc4f56b3d93230737c798b78db89597903cd
+- file: ..\src\packs\CMSIS\CMSIS\Core\Include\m-profile\cmsis_armclang_m.h
+  hash: e28c41d27ce3dcf843453fa2fb197587ee2a0f151ac81b9aa471927b44153ee0
+- file: ..\src\packs\CMSIS\CMSIS\Core\Include\m-profile\cmsis_gcc_m.h
+  hash: c397c0254868347b8ebcdf630ff761295c4a657a23b20090ad1b9dcfe838f3e9
+- file: ..\src\packs\CMSIS\CMSIS\Core\Include\m-profile\cmsis_iccarm_m.h
+  hash: 8c3cfb6d8be1fef93e3a73e9356b2c893f94c93e924cf3742aef21ec48409944
 - file: ..\src\packs\PIC32CM5164JH01048_DFP\component\ac.h
   hash: fd9c7974306f0440cf9e440b4411ed16e4c8a1183b166b4ac13875ff1f1b1e84
 - file: ..\src\packs\PIC32CM5164JH01048_DFP\component\adc.h

@@ -1,0 +1,5 @@
+C:/Users/jakub/Desktop/IoT_4P/IOT_NODE_4P/_build/IOT_NODE_4P/default/CMakeFiles/IOT_NODE_4P_default_default_XC32_compile.dir
+C:/Users/jakub/Desktop/IoT_4P/IOT_NODE_4P/_build/IOT_NODE_4P/default/CMakeFiles/IOT_NODE_4P_default_image_oiyBbdY2.dir
+C:/Users/jakub/Desktop/IoT_4P/IOT_NODE_4P/_build/IOT_NODE_4P/default/CMakeFiles/IOT_NODE_4P_default_Bin2Hex.dir
+C:/Users/jakub/Desktop/IoT_4P/IOT_NODE_4P/_build/IOT_NODE_4P/default/CMakeFiles/edit_cache.dir
+C:/Users/jakub/Desktop/IoT_4P/IOT_NODE_4P/_build/IOT_NODE_4P/default/CMakeFiles/rebuild_cache.dir
